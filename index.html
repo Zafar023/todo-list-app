@@ -1,0 +1,176 @@
+<!-- ============================ index.html ============================ -->
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> To-Do List веб-приложение (планировщик задач)</title>
+    <!-- logo.png = иконка вкладки браузера -->
+    <link rel="icon" href="logo.png" type="image/png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Затемнение фона на телефоне -->
+    <div class="overlay" id="overlay"></div>
+
+    <div class="app">
+
+        <!-- ===== БОКОВОЕ МЕНЮ ===== -->
+        <aside class="sidebar" id="sidebar">
+
+            <!-- logo.png = логотип в меню -->
+            <div class="sidebar-logo">
+                <img src="logo.png" alt="Логотип">
+            </div>
+
+            <h2>Меню</h2>
+
+            <ul>
+                <!--
+                    vhodishie.png = иконка раздела Входящие
+                    data-section  = имя раздела для JavaScript
+                -->
+                <li class="active" data-section="incoming">
+                    <img src="vhodishie.png" class="menu-icon" alt="">
+                    Входящие
+                </li>
+                <li data-section="today">
+                    <!-- kalendar.png = иконка Сегодня -->
+                    <img src="kalendar.png" class="menu-icon" alt="">
+                    Сегодня
+                </li>
+                <li data-section="plans">
+                    <!-- Pisat.png = иконка Планы -->
+                    <img src="Pisat.png" class="menu-icon" alt="">
+                    Планы
+                </li>
+                <li data-section="calendar">
+                    <!-- kalendar.png = иконка Календарь -->
+                    <img src="kalendar.png" class="menu-icon" alt="">
+                    Календарь
+                </li>
+                <li data-section="projects">
+                    <!-- proeckt.png = иконка Проекты -->
+                    <img src="proeckt.png" class="menu-icon" alt="">
+                    Проекты
+                </li>
+                <li data-section="archive">
+                    <!-- arhiv.png = иконка Архив -->
+                    <img src="arhiv.png" class="menu-icon" alt="">
+                    Архив
+                </li>
+            </ul>
+        </aside>
+
+        <!-- ===== ОСНОВНОЙ КОНТЕНТ ===== -->
+        <main class="main-content">
+
+            <!--
+                menu.png = иконка кнопки гамбургер
+                Показывается только на телефоне/планшете
+            -->
+            <button class="hamburger" id="hamburger">
+                <img src="menu.png" alt="Меню">
+            </button>
+
+            <!-- Заголовок меняется при переключении раздела -->
+            <header>
+                <div class="header-inner">
+                    <!-- logo.png рядом с заголовком -->
+                    <img src="logo.png" class="header-logo" alt="Логотип">
+                    <div>
+                        <h1 id="pageTitle">Планировщик задач</h1>
+                        <p id="pageSubtitle">Добавляйте, выполняйте и удаляйте задачи</p>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- ===== РАЗДЕЛ: ВХОДЯЩИЕ ===== -->
+            <div data-page="incoming">
+
+                <!-- Форма добавления задачи -->
+                <section class="task-form">
+                    <!--
+                        Pisat.png = иконка карандаша в поле ввода
+                        задача.png = иконка задачи
+                    -->
+                    <div class="input-wrap">
+                        <img src="zadacha.png" class="field-icon" alt="">
+                        <input type="text" id="taskInput" placeholder="Введите новую задачу...">
+                    </div>
+                    <select id="priority">
+                        <option value="Низкий">🟢 Низкий</option>
+                        <option value="Средний" selected>🟡 Средний</option>
+                        <option value="Высокий">🔴 Высокий</option>
+                    </select>
+                    <input type="date" id="deadline">
+                    <div class="input-wrap">
+                        <img src="proeckt.png" class="field-icon" alt="">
+                        <input type="text" id="tag" placeholder="Тег / проект">
+                    </div>
+                    <!--
+                        Pisat.png = иконка на кнопке Добавить
+                    -->
+                    <button id="addTaskBtn">
+                        <img src="Pisat.png" class="btn-icon" alt=""> Добавить
+                    </button>
+                </section>
+
+                <!-- Список задач -->
+                <ul id="taskList"></ul>
+
+                <!-- Нижняя панель -->
+                <footer class="footer">
+                    <span id="taskCount">Всего задач: 0</span>
+                    <!--
+                        krestiq.png = иконка удаления
+                    -->
+                    <button id="clearCompleted">
+                        <img src="krestiq.png" class="btn-icon" alt=""> Удалить выполненные
+                    </button>
+                </footer>
+
+            </div>
+
+
+            <!-- ===== РАЗДЕЛ: СЕГОДНЯ ===== -->
+            <div data-page="today" style="display:none;">
+                <div class="section-list" id="todayList"></div>
+            </div>
+
+            <!-- ===== РАЗДЕЛ: ПЛАНЫ ===== -->
+            <div data-page="plans" style="display:none;">
+                <div class="section-list" id="plansList"></div>
+            </div>
+
+            <!-- ===== РАЗДЕЛ: КАЛЕНДАРЬ ===== -->
+            <div data-page="calendar" style="display:none;">
+                <div class="section-list" id="calendarList"></div>
+            </div>
+
+            <!-- ===== РАЗДЕЛ: ПРОЕКТЫ ===== -->
+            <div data-page="projects" style="display:none;">
+                <div class="section-list" id="projectsList"></div>
+            </div>
+
+            <!-- ===== РАЗДЕЛ: АРХИВ ===== -->
+            <div data-page="archive" style="display:none;">
+                <!--
+                    Кнопка очистки JSONBin — удаляет все выполненные задачи из облака
+                -->
+                <div class="archive-header">
+                    <button id="clearArchiveBtn" class="clear-archive-btn">
+                        <img src="krestiq.png" class="btn-icon" alt=""> Очистить архив
+                    </button>
+                </div>
+                <div class="section-list" id="archiveList"></div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
